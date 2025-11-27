@@ -1,9 +1,10 @@
 /**
   **************************************************************************
-  * @file     at32f403_clock.h
-  * @brief    header file of clock program
+  * @file     at32f403_int.h
+  * @brief    header file of main interrupt service routines.
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -23,8 +24,8 @@
   */
 
 /* define to prevent recursive inclusion -------------------------------------*/
-#ifndef __AT32F403_CLOCK_H
-#define __AT32F403_CLOCK_H
+#ifndef __AT32F403_INT_H
+#define __AT32F403_INT_H
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,12 +34,24 @@ extern "C" {
 /* includes ------------------------------------------------------------------*/
 #include "at32f403.h"
 
+/* exported types ------------------------------------------------------------*/
+/* exported constants --------------------------------------------------------*/
+/* exported macro ------------------------------------------------------------*/
 /* exported functions ------------------------------------------------------- */
-void system_clock_config(void);
+
+void NMI_Handler(void);
+void HardFault_Handler(void);
+void MemManage_Handler(void);
+void BusFault_Handler(void);
+void UsageFault_Handler(void);
+void SVC_Handler(void);
+void DebugMon_Handler(void);
+void PendSV_Handler(void);
+void SysTick_Handler(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif /* __AT32F403_CLOCK_H */
+#endif
 

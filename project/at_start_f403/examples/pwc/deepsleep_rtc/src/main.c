@@ -3,7 +3,8 @@
   * @file     main.c
   * @brief    main program
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -119,11 +120,14 @@ void system_clock_recover(void)
   */
 int main(void)
 {
-  __IO uint32_t index = 0;
+  crm_clocks_freq_type crm_clocks_freq_struct = {0};
   __IO uint32_t systick_index = 0;
 
   /* congfig the system clock */
   system_clock_config();
+  
+  /* get system clock */
+  crm_clocks_freq_get(&crm_clocks_freq_struct);
 
   /* init at start board */
   at32_board_init();
@@ -173,9 +177,10 @@ int main(void)
     SysTick->CTRL |= systick_index;
 
     at32_led_on(LED2);
-
-    /* wait 3 LICK cycles to ensure clock stable */
-    delay_us(5);
+    
+    /* wait 3 LICK(maximum 120us) cycles to ensure clock stable */
+    /* when wakeup from deepsleep,system clock source changes to HICK */
+    delay_us(((120 * HICK_VALUE) /crm_clocks_freq_struct.sclk_freq) + 1);
 
     /* wake up from deep sleep mode, congfig the system clock */
     system_clock_recover();

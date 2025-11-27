@@ -9,9 +9,9 @@
   mode how to use polling transfer data. use the mode switch to realize spi and
   i2s communication.
   the pins connection as follow:
-    i2s2/spi2           i2s1/spi1
-  - pb12      <--->     pa15
-  - pb13      <--->     pb3
-  - pb15      <--->     pb5
+  - pb12     <--->     pa15
+  - pb13     <--->     pb3
+  - pb15     <--->     pb5
 
-  for more detailed information. please refer to the application note document AN0102.
+  for more detailed information. please refer to the application note document AN0102.
+

@@ -3,7 +3,8 @@
   * @file     main.c
   * @brief    main program
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -60,8 +61,6 @@ static void dma_config(void)
   dma_init_struct.priority = DMA_PRIORITY_HIGH;
   dma_init_struct.loop_mode_enable = TRUE;
   dma_init(DMA1_CHANNEL1, &dma_init_struct);
-
-  dma_channel_enable(DMA1_CHANNEL1, TRUE);
 }
 
 /**
@@ -74,6 +73,7 @@ static void adc_config(void)
   adc_base_config_type adc_base_struct;
   crm_periph_clock_enable(CRM_ADC1_PERIPH_CLOCK, TRUE);
   crm_adc_clock_div_set(CRM_ADC_DIV_6);
+  adc_reset(ADC1);
 
   /* select combine mode */
   adc_combine_mode_select(ADC_INDEPENDENT_MODE);
@@ -112,6 +112,10 @@ int main(void)
   uart_print_init(115200);
   dma_config();
   adc_config();
+  
+  /* enable DMA after ADC activation */
+  dma_channel_enable(DMA1_CHANNEL1, TRUE);
+  
   printf("adc1_vref_check \r\n");
   while(1)
   {

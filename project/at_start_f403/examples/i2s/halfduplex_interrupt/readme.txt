@@ -9,9 +9,9 @@
   mode how to use interrupt transfer data.
   the pins connection as follow:
   - pc7 as mck out
-    i2s2               i2s1
   - pb12     <--->     pa15
   - pb13     <--->     pb3
   - pb15     <--->     pb5
 
-  for more detailed information. please refer to the application note document AN0102.
+  for more detailed information. please refer to the application note document AN0102.
+

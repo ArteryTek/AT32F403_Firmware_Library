@@ -3,7 +3,8 @@
   * @file     main.c
   * @brief    main program
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -87,7 +88,6 @@ static void dma_config(void)
   dma_init(DMA1_CHANNEL1, &dma_init_struct);
 
   dma_interrupt_enable(DMA1_CHANNEL1, DMA_FDT_INT, TRUE);
-  dma_channel_enable(DMA1_CHANNEL1, TRUE);
 }
 
 /**
@@ -101,6 +101,8 @@ static void adc_config(void)
   crm_periph_clock_enable(CRM_ADC1_PERIPH_CLOCK, TRUE);
   crm_periph_clock_enable(CRM_ADC2_PERIPH_CLOCK, TRUE);
   crm_adc_clock_div_set(CRM_ADC_DIV_6);
+  adc_reset(ADC1);
+  adc_reset(ADC2);
 
   /* select combine mode */
   adc_combine_mode_select(ADC_ORDINARY_SMLT_ONLY_MODE);
@@ -152,6 +154,10 @@ int main(void)
   gpio_config();
   dma_config();
   adc_config();
+  
+  /* enable DMA after ADC activation */
+  dma_channel_enable(DMA1_CHANNEL1, TRUE);
+  
   printf("combine_mode_ordinary_simult \r\n");
   while(dma1_trans_complete_flag == 0)
   {

@@ -3,7 +3,8 @@
   * @file     at32f403_int.c
   * @brief    main interrupt service routines.
   **************************************************************************
-  *                       Copyright notice & Disclaimer
+  *
+  * Copyright (c) 2025, Artery Technology, All rights reserved.
   *
   * The software Board Support Package (BSP) that is made available to
   * download from Artery official website is the copyrighted work of Artery.
@@ -30,7 +31,7 @@
   * @{
   */
 
-/** @addtogroup 403_SPI_use_jtagpin_hardwarecs_dma
+/** @addtogroup 403_SPI_halfduplex_dma_jtagpin
   * @{
   */
 
